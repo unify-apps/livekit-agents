@@ -152,6 +152,16 @@ class VAD(agents.vad.VAD):
         self._streams = weakref.WeakSet[VADStream]()
 
     @property
+    def label(self) -> str:
+        """Return the human-readable label for this VAD implementation.
+
+        Returns:
+            The string ``"silero"``, identifying this backend in log output
+            and metrics dashboards.
+        """
+        return "silero"
+
+    @property
     def model(self) -> str:
         return "silero"
 

@@ -4,6 +4,7 @@ from livekit.agents import vad
 from livekit.plugins import silero
 
 from . import utils
+from .fake_vad import FakeVAD
 
 SAMPLE_RATES = [16000, 44100]  # test multiple input sample rates
 
@@ -83,3 +84,49 @@ async def test_file_vad(sample_rate):
 
     assert start_of_speech_i > 0, "no start of speech detected"
     assert start_of_speech_i == end_of_speech_i, "start and end of speech mismatch"
+
+
+@pytest.mark.unit
+def test_should_return_silero_when_label_accessed_on_silero_vad() -> None:
+    """Test that the Silero VAD instance returns 'silero' from its label property.
+
+    Arrange: Load a Silero VAD instance with default options.
+    Act: Access the label property.
+    Assert: The returned value equals the string 'silero'.
+    """
+    # Arrange
+    silero_vad = silero.VAD.load(
+        min_speech_duration=0.05,
+        min_silence_duration=0.55,
+    )
+
+    # Act
+    result = silero_vad.label
+
+    # Assert
+    assert result == "silero", (
+        f"Expected label 'silero', got '{result}'"
+    )
+
+
+@pytest.mark.unit
+def test_should_contain_class_name_when_label_accessed_on_fake_vad() -> None:
+    """Test that FakeVAD inherits the default label from the VAD base class.
+
+    The default label is the fully-qualified class name, so it must contain
+    the string 'FakeVAD'.
+
+    Arrange: Instantiate FakeVAD with no arguments.
+    Act: Access the label property.
+    Assert: The returned string contains 'FakeVAD'.
+    """
+    # Arrange
+    fake_vad = FakeVAD()
+
+    # Act
+    result = fake_vad.label
+
+    # Assert
+    assert "FakeVAD" in result, (
+        f"Expected 'FakeVAD' to appear in label, got '{result}'"
+    )

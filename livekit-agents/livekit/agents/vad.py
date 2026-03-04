@@ -80,6 +80,21 @@ class VAD(ABC, rtc.EventEmitter[Literal["metrics_collected"]]):
         self._label = f"{type(self).__module__}.{type(self).__name__}"
 
     @property
+    def label(self) -> str:
+        """Return a short human-readable identifier for this VAD implementation.
+
+        Subclasses may override this property to return a provider-specific label
+        such as ``"silero"`` or ``"webrtc"``. The default implementation returns
+        the fully-qualified class name (e.g.
+        ``"livekit.plugins.silero.vad.VAD"``), which is always unique but less
+        friendly for log output and metrics dashboards.
+
+        Returns:
+            A short human-readable string identifying the active VAD backend.
+        """
+        return self._label
+
+    @property
     def model(self) -> str:
         return "unknown"
 
