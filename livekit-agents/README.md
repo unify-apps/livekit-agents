@@ -1,4 +1,9 @@
-# LiveKit Agents for Python
+# LiveKit Agents
+
+> **Constructor constraint — endpointing delays:** When constructing `AgentSession`, `max_endpointing_delay` must be greater than or equal to `min_endpointing_delay`. A `ValueError` is raised at construction time if this constraint is violated. For example, passing `max_endpointing_delay=0.2` with `min_endpointing_delay=0.5` will immediately raise:
+> ```
+> ValueError: max_endpointing_delay (0.2) must be greater than or equal to min_endpointing_delay (0.5)
+> ``` for Python
 
 Realtime framework for production-grade multimodal and voice AI agents.
 
