@@ -345,6 +345,12 @@ class AgentSession(rtc.EventEmitter[EventTypes], Generic[Userdata_T]):
             else None,
             aec_warmup_duration=aec_warmup_duration,
         )
+        if max_endpointing_delay < min_endpointing_delay:
+            raise ValueError(
+                f"max_endpointing_delay ({max_endpointing_delay}) must be greater than or equal to "
+                f"min_endpointing_delay ({min_endpointing_delay})"
+            )
+
         self._conn_options = conn_options or SessionConnectOptions()
         self._started = False
         self._turn_detection = turn_detection or None

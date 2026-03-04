@@ -713,6 +713,56 @@ async def test_unknown_function_call() -> None:
     assert "Unknown function: nonexistent_tool" in error_outputs[0].output
 
 
+# -- endpointing delay validation tests --
+
+
+@pytest.mark.unit
+def test_endpointing_delay_valid_when_max_equals_min() -> None:
+    """AgentSession constructor must not raise when max_endpointing_delay equals min_endpointing_delay.
+
+    Arrange: prepare equal min and max endpointing delay values.
+    Act: construct AgentSession with those values.
+    Assert: no exception is raised.
+    """
+    # Arrange / Act / Assert — no exception expected
+    from livekit.agents.voice.agent_session import AgentSession
+
+    session = AgentSession(
+        min_endpointing_delay=1.0,
+        max_endpointing_delay=1.0,
+    )
+    assert session.options.min_endpointing_delay == 1.0
+    assert session.options.max_endpointing_delay == 1.0
+
+
+@pytest.mark.unit
+def test_endpointing_delay_raises_when_max_less_than_min() -> None:
+    """AgentSession constructor must raise ValueError when max_endpointing_delay < min_endpointing_delay.
+
+    Arrange: prepare min_endpointing_delay=0.5 and max_endpointing_delay=0.2.
+    Act: attempt to construct AgentSession with those values.
+    Assert: ValueError is raised with a message that includes both values and
+        the phrase 'must be greater than or equal to'.
+    """
+    # Arrange
+    from livekit.agents.voice.agent_session import AgentSession
+
+    min_delay = 0.5
+    max_delay = 0.2
+
+    # Act & Assert
+    with pytest.raises(ValueError, match="must be greater than or equal to") as exc_info:
+        AgentSession(
+            min_endpointing_delay=min_delay,
+            max_endpointing_delay=max_delay,
+        )
+
+    error_message = str(exc_info.value)
+    assert "0.5" in error_message
+    assert "0.2" in error_message
+    assert "must be greater than or equal to" in error_message
+
+
 # helpers
 
 
